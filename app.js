@@ -5,7 +5,7 @@
   var DATA_BASE = "https://jetmetrics-static.storage.yandexcloud.net/hub-cheatsheets/";
   var IS_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   var SELF_BASE = IS_LOCAL ? "" : "https://jetmetrics-static.storage.yandexcloud.net/cheatsheets/";
-  var SIGNUP_URL = "https://джетметрикс.рф/signup";
+  var SIGNUP_URL = "https://джетметрикс.рф/signup?to=/hub-cheatsheets";
 
   var state = {
     items: [],
@@ -229,7 +229,8 @@
 
       var card = document.createElement("a");
       card.className = "jm-csl-card";
-      card.href = SIGNUP_URL;
+      // Вход сохраняет путь вместе с ?cs=, в том числе в ссылке из письма.
+      card.href = "https://джетметрикс.рф/hub-cheatsheets?cs=" + encodeURIComponent(item.id);
 
       var thumbWrap = document.createElement("div");
       thumbWrap.className = "jm-csl-card-thumb-wrap";

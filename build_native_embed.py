@@ -55,7 +55,7 @@ body = re.sub(r'<script src="app\.js"></script>', "", source).strip()
 output = (
     f'<link rel="stylesheet" href="{ASSET_BASE}style.css">\n\n'
     + body
-    + f'\n\n<script src="{ASSET_BASE}app.js"></script>\n'
+    + f'\n\n<script src="{ASSET_BASE}app.js?v=20261224"></script>\n'
 )
 (ROOT / "native_embed.html").write_text(output, encoding="utf-8")
 print(f"Count {count} ({word}) read from {DATA_PATH}")
